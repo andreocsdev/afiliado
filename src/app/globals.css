@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f6f7f4;
+  color: #1c1f23;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(238, 77, 45, 0.08) 0%, rgba(238, 77, 45, 0) 260px),
+    #f6f7f4;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .control {
+    @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10;
+  }
+
+  .action-primary,
+  .action-secondary,
+  .action-ghost,
+  .action-whatsapp {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold transition;
+  }
+
+  .action-primary {
+    @apply bg-brand text-white hover:bg-[#c93c21];
+  }
+
+  .action-secondary {
+    @apply bg-ink text-white hover:bg-black;
+  }
+
+  .action-ghost {
+    @apply border border-line bg-[#f3f6f4] text-ink hover:bg-[#e7eeea];
+  }
+
+  .action-whatsapp {
+    @apply bg-leaf text-white hover:bg-[#0b6e4f];
+  }
+}

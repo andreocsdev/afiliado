@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+coverage/
+.env.local
+.env
+npm-debug.log*
+.DS_Store
+.env.example
+shopee-mvp.mjs
