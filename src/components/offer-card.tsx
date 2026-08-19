@@ -19,12 +19,17 @@ export function OfferCard({ offer }: OfferCardProps) {
 
   async function sendToWhatsApp() {
     setIsSharing(true);
+    const whatsappWindow = window.open("about:blank", "_blank");
 
     try {
       const sharedWithImage = await tryShareWithImage(offer, message);
-      if (sharedWithImage) return;
+      if (sharedWithImage) {
+        whatsappWindow?.close();
+        return;
+      }
 
-      window.open(composer.buildWhatsAppUrl(buildFallbackMessage(message, offer.imageUrl)), "_blank", "noopener");
+      await tryCopyImageToClipboard(offer.imageUrl, offer.id);
+      openWhatsApp(composer.buildWhatsAppUrl(message), whatsappWindow);
     } finally {
       setIsSharing(false);
     }
@@ -88,6 +93,16 @@ function Badge({ children }: { children: React.ReactNode }) {
   return <span className="inline-flex items-center gap-1 rounded-full bg-[#f1f4f3] px-2 py-1">{children}</span>;
 }
 
+function openWhatsApp(url: string, targetWindow: Window | null): void {
+  if (targetWindow && !targetWindow.closed) {
+    targetWindow.location.href = url;
+    return;
+  }
+
+  const opened = window.open(url, "_blank", "noopener");
+  if (!opened) window.location.href = url;
+}
+
 async function tryShareWithImage(offer: AffiliateOffer, message: string): Promise<boolean> {
   if (!offer.imageUrl || !navigator.share || !navigator.canShare) return false;
 
@@ -124,9 +139,20 @@ function getImageExtension(contentType: string): string {
   return "jpg";
 }
 
-function buildFallbackMessage(message: string, imageUrl: string): string {
-  if (!imageUrl) return message;
-  return `${message}\n\nImagem do produto:\n${imageUrl}`;
+async function tryCopyImageToClipboard(imageUrl: string, offerId: string): Promise<boolean> {
+  if (!imageUrl || !navigator.clipboard || typeof ClipboardItem === "undefined") return false;
+
+  try {
+    const file = await fetchImageFile(imageUrl, offerId);
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        [file.type]: file,
+      }),
+    ]);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function formatEstimatedEarning(offer: AffiliateOffer): string {

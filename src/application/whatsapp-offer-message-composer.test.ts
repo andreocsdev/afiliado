@@ -21,9 +21,16 @@ describe("WhatsAppOfferMessageComposer", () => {
       productCategoryIds: [],
     });
 
+    expect(message.startsWith("🔥 OFERTA!")).toBe(true);
     expect(message).toContain("Air fryer teste");
     expect(message).toContain("R$");
+    expect(message).toContain("💰 Preco:");
+    expect(message).toContain("😱 Desconto:");
     expect(message).toContain("30% OFF");
+    expect(message).toContain("Garanta aqui:");
+    expect(message).not.toContain("Imagem do produto");
+    expect(message).not.toContain("Link da oferta");
+    expect(message).not.toContain("#ANUNCIO");
     expect(message).toContain("https://s.shopee.com.br/abc");
     expect(composer.buildWhatsAppUrl(message)).toBe(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`);
   });

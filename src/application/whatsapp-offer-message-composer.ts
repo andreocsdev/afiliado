@@ -5,21 +5,22 @@ import { formatCurrency, formatPercentage } from "@/lib/formatters";
 export class WhatsAppOfferMessageComposer implements MessageComposer {
   compose(offer: AffiliateOffer): string {
     const link = offer.affiliateLink || offer.productLink;
-    const discount = offer.discountRate ? `\nDesconto: ${formatPercentage(offer.discountRate)} OFF` : "";
-    const price = formatOfferPrice(offer) || "Confira o preco no link";
+    const discount = offer.discountRate
+      ? `\n😱 ${formatPercentage(offer.discountRate)} OFF`
+      : "";
+    const price = formatOfferPrice(offer) || "Confira o preço no link";
 
     return [
-      "Oferta Shopee",
+      "🔥 OFERTA!",
       "",
       offer.name,
       "",
-      `Preco: ${price}${discount}`,
+      `💰 ${price}${discount}`,
       "",
-      "Link da oferta:",
+      "Garanta aqui:",
       link,
       "",
-      "Oferta sujeita a alteracao.",
-      "#ANUNCIO",
+      "Oferta sujeita a alteração.",
     ].join("\n");
   }
 
@@ -29,7 +30,11 @@ export class WhatsAppOfferMessageComposer implements MessageComposer {
 }
 
 export function formatOfferPrice(offer: AffiliateOffer): string {
-  if (offer.priceMin != null && offer.priceMax != null && offer.priceMin !== offer.priceMax) {
+  if (
+    offer.priceMin != null &&
+    offer.priceMax != null &&
+    offer.priceMin !== offer.priceMax
+  ) {
     return `${formatCurrency(offer.priceMin)} - ${formatCurrency(offer.priceMax)}`;
   }
   return formatCurrency(offer.price);
